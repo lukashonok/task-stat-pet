@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Services\ProductImport\CsvReader;
+use App\Services\ProductImport\ProductImporter;
+use App\Services\ProductImport\Rules\DiscontinuedRule;
+use App\Services\ProductImport\Rules\RangeRule;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +15,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(ProductImporter::class, function ($app) {
+            return ProductImporter::getSnapshot(ProductImporter::SNAPSHOT_CSV_STOCK);
+        });
     }
 
     /**
@@ -19,6 +25,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        
     }
 }
